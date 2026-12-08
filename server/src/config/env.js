@@ -20,6 +20,7 @@ const env = {
     (isProduction && process.env.DATABASE_SSL !== 'false'),
   sessionSecret: process.env.SESSION_SECRET || (isProduction ? '' : 'dev-only-insecure-secret'),
   nasaCadUrl: process.env.NASA_CAD_URL || 'https://ssd-api.jpl.nasa.gov/cad.api',
+  nasaApiKey: process.env.NASA_API_KEY || '',
   nasaTimeoutMs: Number(process.env.NASA_TIMEOUT_MS) || 8000,
   clientDistPath:
     process.env.CLIENT_DIST_PATH || path.resolve(__dirname, '../../../client/dist'),

@@ -76,6 +76,9 @@ async function fetchCloseApproaches({ dateMin, dateMax, distMax }) {
     body: 'Earth',
     sort: 'date',
   });
+  if (env.nasaApiKey) {
+    params.set('api_key', env.nasaApiKey);
+  }
   const url = `${env.nasaCadUrl}?${params.toString()}`;
 
   let response;
