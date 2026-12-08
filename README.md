@@ -67,7 +67,8 @@ DATABASE_URL=postgres://localhost/cad_tracker_test npm test
    ```
    The `--include=dev` flag is needed because Vite is a development dependency and Render sets `NODE_ENV=production` during the build.
 4. Confirm the service has `DATABASE_URL` (linked to the database) and `SESSION_SECRET` set.
-5. Wait for the deploy to finish. The health check is `/api/health`.
+5. If your NASA endpoint requires a key, add `NASA_API_KEY` (and `NASA_CAD_URL`, if needed) in the service's Environment settings.
+6. Wait for the deploy to finish. The health check is `/api/health`.
 
 On the free plan, the web service sleeps after a period of inactivity, so the first request afterwards can take 30 seconds or more. The free PostgreSQL database also expires after a limited period.
 
@@ -79,7 +80,8 @@ On the free plan, the web service sleeps after a period of inactivity, so the fi
 | `SESSION_SECRET` | yes in production | Secret used to sign session cookies |
 | `NODE_ENV` | no | Set to `production` to enable secure cookies and TLS to the database |
 | `DATABASE_SSL` | no | Force `true` or `false` |
-| `NASA_CAD_URL` | no | Defaults to `https://ssd-api.jpl.nasa.gov/cad.api` |
+| `NASA_CAD_URL` | no | Defaults to `https://ssd-api.jpl.nasa.gov/cad.api`. If you use a NASA API key, set this to the endpoint your key is issued for. |
+| `NASA_API_KEY` | only if your NASA endpoint requires a key | Sent as the `api_key` query parameter on each NASA request. Set it in Render's Environment settings, not in the repository. |
 | `NASA_TIMEOUT_MS` | no | Defaults to 8000 |
 
 ## API
@@ -181,3 +183,16 @@ Sessions live in PostgreSQL rather than in a JWT, so logging out takes effect im
   `role="status"` for confirmations, a skip link, visible focus styles, and captions on data tables.
 - Deployment depends on details outside the code. Environment variables, committed lockfiles, and which
   dependencies are installed in production all determine whether a build succeeds.
+
+### Future work
+
+- **Login rate limiting.** Limit repeated failed logins per IP address to slow down password guessing.
+- **Shared cache.** The approaches cache lives in memory on one instance. A shared cache such as Redis
+  would be needed to run several instances.
+- **Automated browser tests.** The end-to-end checks I ran should become part of the test suite, so the
+  UI is checked on every change.
+- **Exact UTC times.** NASA reports times in TDB, which is close to UTC but not identical. A leap-second-aware
+  conversion would make the times exact.
+- **More watchlist features.** Email or in-app reminders before an approach, sorting and filtering, and
+  pagination for long watchlists.
+- **Account management.** Password change, account deletion, and a password reset flow.
