@@ -181,19 +181,3 @@ Sessions live in PostgreSQL rather than in a JWT, so logging out takes effect im
   `role="status"` for confirmations, a skip link, visible focus styles, and captions on data tables.
 - Deployment depends on details outside the code. Environment variables, committed lockfiles, and which
   dependencies are installed in production all determine whether a build succeeds.
-
-### Future work
-
-- **NASA API key.** The NASA gateway at api.nasa.gov requires an `api_key` parameter. The app does not
-  send one yet, so the next step is to add it through an environment variable once the correct endpoint
-  is confirmed.
-- **Login rate limiting.** Limit repeated failed logins per IP address to slow down password guessing.
-- **Shared cache.** The approaches cache lives in memory on one instance. A shared cache such as Redis
-  would be needed to run several instances.
-- **Automated browser tests.** The end-to-end checks I ran should become part of the test suite, so the
-  UI is checked on every change.
-- **Exact UTC times.** NASA reports times in TDB, which is close to UTC but not identical. A leap-second-aware
-  conversion would make the times exact.
-- **More watchlist features.** Email or in-app reminders before an approach, sorting and filtering, and
-  pagination for long watchlists.
-- **Account management.** Password change, account deletion, and a password reset flow.
