@@ -1,0 +1,14 @@
+{
+  "name": "nasa-cad-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Track NASA close-approach data with a React client and an Express + PostgreSQL API",
+  "scripts": {
+    "install:all": "npm ci --prefix server && npm ci --prefix client",
+    "build": "npm run install:all && npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "test": "npm test --prefix server"
+  }
+}
